@@ -13,7 +13,7 @@ MAX_SHORT_FLAGS :: 10
 Lexer :: struct {
 	input:         string,
 	shorttokens:   string, // tokens for short flags
-	stidx:         int, //short token index
+	shortidx:      int, //short token index
 	position:      int,
 	read_position: int,
 	char:          byte,
@@ -45,13 +45,13 @@ read_char :: proc(l: ^Lexer) {
 
 // Retrieves short tokens from `l` until the list is empty out
 get_short_toks :: proc(l: ^Lexer) -> u8 {
-	if l.stidx >= len(l.shorttokens) {
+	if l.shortidx >= len(l.shorttokens) {
 		l.shorttokens = ""
-		l.stidx = 0
+		l.shortidx = 0
 		return '0'
 	}
-	c := l.shorttokens[l.stidx]
-	l.stidx += 1
+	c := l.shorttokens[l.shortidx]
+	l.shortidx += 1
 	return c
 }
 
@@ -94,7 +94,7 @@ next_token :: proc(l: ^Lexer, alloc := context.allocator) -> tok.Token {
 				read_char(l)
 			}
 			l.shorttokens = string(buff[:read])
-			l.stidx = 0
+			l.shortidx = 0
 		}
 	case '"':
 		token = tok.new_token(tok.QUOTE)

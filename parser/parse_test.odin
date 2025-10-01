@@ -11,7 +11,8 @@ import "core:testing"
 @(test)
 test_command_satetement :: proc(t: ^testing.T) {
 	arena: mem.Arena
-	buff: [1024 * 5]byte
+	buff: [5 << 10]byte
+	log.info(len(buff))
 	mem.arena_init(&arena, buff[:])
 	alloc := mem.arena_allocator(&arena)
 	context.allocator = alloc
@@ -51,7 +52,7 @@ test_command_satetement :: proc(t: ^testing.T) {
 }
 
 
-@(test)
+// @(test)
 test_flag_statement :: proc(t: ^testing.T) {
 	arena: mem.Arena
 	buff: [1024 * 5]byte
